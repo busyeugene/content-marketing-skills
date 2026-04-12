@@ -13,8 +13,8 @@ Turn a target keyword into a full SEO content brief. Output is a single markdown
 ## Setup
 
 Required (at least one search data source):
-- `AHREFS_MCP_ENDPOINT` — Ahrefs MCP server for keyword data, SERP, PAA, related keywords. Strongly preferred.
-- `FIRECRAWL_API_KEY` — SERP scraping and competitor content extraction. Required if Ahrefs is missing.
+- **Ahrefs MCP** (strongly preferred) — the official remote MCP server at `https://api.ahrefs.com/mcp/mcp` (Streamable HTTP). Connect via Claude Code's MCP settings, not via an env var — authentication is an OAuth flow that mints an MCP-scoped key. Requires a paid Ahrefs plan (Lite or higher). Exposes ~42 tools grouped under Keywords Explorer, Site Explorer, Rank Tracker, and Batch Analysis. The old local npm server (`github.com/ahrefs/ahrefs-mcp-server`) is archived — don't use it.
+- `FIRECRAWL_API_KEY` — SERP scraping and competitor content extraction. Required if Ahrefs MCP isn't connected.
 
 Optional:
 - `TAVILY_API_KEY` or `EXA_API_KEY` — fresh research layer for angles Ahrefs doesn't surface.
@@ -45,13 +45,15 @@ Use `AskUserQuestion` for intent override (Informational / Commercial / Comparis
 
 ### 2. Keyword data (Ahrefs MCP)
 
-If `AHREFS_MCP_ENDPOINT` is configured, call the Ahrefs MCP for:
-- Keyword overview: volume, KD, global volume, parent topic, SERP features.
-- Related keywords (top 50 by volume).
-- Questions / PAA (top 20).
-- SERP overview: top 10 ranking URLs with their DR, traffic, top keyword.
+If the Ahrefs MCP server is connected, call its tools in this order:
 
-If Ahrefs is unavailable, use Firecrawl's `/v1/search` endpoint with the keyword to get the top 10 URLs and note that volume/KD are unavailable.
+- **Keywords Explorer → overview** — volume, KD, global volume, parent topic, SERP features.
+- **Keywords Explorer → matching terms / related terms / search suggestions** — top 50 related keywords and candidate PAA questions (Ahrefs doesn't expose a dedicated PAA tool; matching/related terms is the closest equivalent).
+- **Rank Tracker → SERP overview** (or the equivalent SERP tool exposed by the MCP) — top 10 ranking URLs with DR, traffic, and top keyword per URL.
+
+Exact tool names may vary by MCP server version. Enumerate the available tools once at session start and map them to these roles; cache the mapping.
+
+If Ahrefs MCP isn't connected, use Firecrawl's `/v1/search` endpoint with the keyword to get the top 10 URLs and note that volume/KD are unavailable.
 
 ### 3. Scrape top 10 SERP results
 
@@ -197,7 +199,7 @@ refresh_of: "{url or null}"
 
 ## Fallbacks
 
-- **No Ahrefs:** use Firecrawl `/search` for SERP; mark volume/KD as "unavailable"; skip related-keyword block.
+- **No Ahrefs MCP:** use Firecrawl `/search` for SERP; mark volume/KD as "unavailable"; skip related-keyword block.
 - **No Firecrawl:** fall through to Jina, then Playwright per the shared helper.
 - **No scraper at all:** refuse and tell the user to set `FIRECRAWL_API_KEY` or install Playwright.
 - **YouTube transcript unavailable:** skip; don't block the brief.

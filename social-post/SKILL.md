@@ -15,10 +15,11 @@ Draft high-signal LinkedIn and X posts from a source article or topic. Always dr
 No required keys (draft-only mode). Optional:
 
 - **LinkedIn publish:**
-  - `LINKEDIN_ACCESS_TOKEN` — OAuth2 access token with `w_member_social` scope
-  - `LINKEDIN_AUTHOR_URN` — e.g. `urn:li:person:xxxx`
+  - `LINKEDIN_ACCESS_TOKEN` — OAuth2 access token with `w_member_social` (personal) or `w_organization_social` (company page) scope
+  - `LINKEDIN_AUTHOR_URN` — `urn:li:person:xxxx` or `urn:li:organization:xxxx`
 - **X publish:**
-  - `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` — OAuth1.0a (required for posting on the free tier's `POST /2/tweets` endpoint)
+  - `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` — OAuth1.0a user-context creds.
+  - **Posting requires the Basic tier ($100/month) or higher.** The Free tier cannot call `POST /2/tweets` and returns 403. If the user only has Free, this skill drafts locally and skips publish.
 
 Neither set is required for drafting.
 
@@ -28,7 +29,7 @@ Neither set is required for drafting.
 2. **Platforms** — `linkedin`, `x`, or `both`. Multi-select via `AskUserQuestion`.
 3. **Format per platform:**
    - LinkedIn: `short` (≤600 chars, hook + punchline), `long` (800–1300 chars, 4–6 short paragraphs), `carousel-teaser` (post that points to a LinkedIn carousel).
-   - X: `single` (one tweet ≤280 chars), `thread` (5–10 tweets), `long-tweet` (one post up to 4000 chars for Premium accounts).
+   - X: `single` (one tweet ≤280 chars), `thread` (5–10 tweets), `long-tweet` (one post up to 25,000 chars for X Premium accounts).
 4. **Number of variants** — default 3 per platform.
 5. **CTA** — optional: link, lead magnet, demo booking, reply prompt.
 6. **Publish or draft only** — default draft. Ask via `AskUserQuestion`.
@@ -100,33 +101,35 @@ For X threads, write each tweet on its own line prefixed with `T1:`, `T2:`, etc.
 
 Only if the user explicitly confirmed publish AND credentials are set.
 
-**LinkedIn:**
+**LinkedIn** — use the Posts API (`/rest/posts`). The old `/v2/ugcPosts` endpoint is deprecated.
 
 ```
-POST https://api.linkedin.com/v2/ugcPosts
+POST https://api.linkedin.com/rest/posts
 Authorization: Bearer ${LINKEDIN_ACCESS_TOKEN}
+LinkedIn-Version: 202501
 X-Restli-Protocol-Version: 2.0.0
 Content-Type: application/json
 
 {
   "author": "${LINKEDIN_AUTHOR_URN}",
-  "lifecycleState": "PUBLISHED",
-  "specificContent": {
-    "com.linkedin.ugc.ShareContent": {
-      "shareCommentary": { "text": "<post body>" },
-      "shareMediaCategory": "NONE"
-    }
+  "commentary": "<post body>",
+  "visibility": "PUBLIC",
+  "distribution": {
+    "feedDistribution": "MAIN_FEED",
+    "targetEntities": [],
+    "thirdPartyDistributionChannels": []
   },
-  "visibility": { "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC" }
+  "lifecycleState": "PUBLISHED",
+  "isReshareDisabledByAuthor": false
 }
 ```
 
-Handle the `X-Restli-Id` response header as the post URN. Print the URN and a link-ready URL if you can derive one.
+Use the current `LinkedIn-Version` header value (monthly `YYYYMM` format). Handle the `x-restli-id` response header as the post URN. Print the URN and the derived `https://www.linkedin.com/feed/update/{urn}/` URL.
 
 **X:**
 
 ```
-POST https://api.twitter.com/2/tweets
+POST https://api.x.com/2/tweets
 Authorization: OAuth <signed with OAuth1.0a>
 Content-Type: application/json
 

@@ -66,7 +66,9 @@ If the user provides a custom mapping file, it overrides the defaults.
 - Parse frontmatter.
 - Convert the markdown body to Webflow-compatible HTML (rich text field accepts HTML). Preserve: headings, paragraphs, lists, code blocks, blockquotes, images, internal and external links. Strip any HTML comments.
 - For the hero image:
-  - If `hero_image` is a local path, upload via `POST /v2/sites/{site_id}/assets` first, then use the returned asset URL.
+  - If `hero_image` is a local path, upload via the Webflow 2-step asset flow:
+    1. `POST /v2/sites/{site_id}/assets` with `{ "fileName": "...", "fileHash": "<md5>" }`. Response contains `uploadUrl` and `uploadDetails` (S3 presigned fields).
+    2. POST the file as multipart/form-data to `uploadUrl`, including every field from `uploadDetails` before the `file` field. Use the returned asset `hostedUrl` in `fieldData`.
   - If it's already a URL, use it directly.
 - For author as a reference field: resolve the name to an author collection item ID via `GET /v2/collections/{authors_collection}/items?name={author}`. If not found, create the author item (or fall back to PlainText if the field allows).
 
@@ -81,7 +83,7 @@ If the user provides a custom mapping file, it overrides the defaults.
 
 ### 4. Create or update
 
-**Create:**
+**Create (staged / draft):**
 ```
 POST /v2/collections/{WEBFLOW_COLLECTION_ID}/items
 {
@@ -90,6 +92,10 @@ POST /v2/collections/{WEBFLOW_COLLECTION_ID}/items
   "fieldData": { ...mapped fields }
 }
 ```
+
+For bulk creates (multiple posts at once), use `POST /v2/collections/{collection_id}/items/bulk` with `{ "items": [...] }`. As of Dec 2024 newly-created items default to `isDraft: true` unless the live endpoint is used.
+
+**Create live (mode = live, single call):** use `POST /v2/collections/{collection_id}/items/live` with the same body and `isDraft: false`. This creates and publishes in one shot.
 
 **Update:**
 ```
@@ -103,11 +109,12 @@ Handle the response: capture `id` (item ID), `lastUpdated`, and the `fieldData.s
 
 ### 5. Publish live (if mode = live)
 
-```
-POST /v2/collections/{WEBFLOW_COLLECTION_ID}/items/{item_id}/live
-```
+There is **no per-item "promote to live" endpoint** in the Data API v2. Options:
 
-Then publish the site so the new item is visible:
+- **New item**: use the `POST /v2/collections/{collection_id}/items/live` create-live endpoint above in step 4 instead of the staged create.
+- **Existing staged item**: PATCH the item with `isDraft: false` via `PATCH /v2/collections/{collection_id}/items/{item_id}/live` (the `/live` bulk-publish path accepts an item list) — or publish the entire site, which flushes all staged items.
+
+Then publish the site so any staged changes are visible:
 ```
 POST /v2/sites/{WEBFLOW_SITE_ID}/publish
 { "publishToWebflowSubdomain": false, "customDomains": [...] }

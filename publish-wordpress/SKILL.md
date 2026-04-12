@@ -115,8 +115,9 @@ POST /wp/v2/posts
 ```
 
 Notes:
-- The `meta` block above assumes Yoast SEO. For Rank Math, use `rank_math_title`, `rank_math_description`, `rank_math_focus_keyword`. Ask which plugin is installed once per session and cache the answer.
-- For ACF fields, post to `/wp/v2/posts/{id}` with `acf: { field_name: value }` after creation.
+- **Yoast and Rank Math meta keys are NOT writable via the WP REST API by default.** The Yoast REST API is read-only, and neither plugin registers its meta fields with `show_in_rest: true`. Writing them via the standard `meta` block will silently fail or return a 400 unless the site has either (a) `register_post_meta()` calls in `functions.php` exposing the keys, or (b) a bridge plugin such as "WP REST Yoast Meta" installed. Before posting, attempt a test write and read it back. If the write didn't take, skip the meta block, log a warning, and tell the user which fields couldn't be set so they can update them manually in WP admin.
+- For Yoast, the meta keys are `_yoast_wpseo_title`, `_yoast_wpseo_metadesc`, `_yoast_wpseo_focuskw`. For Rank Math, they are `rank_math_title`, `rank_math_description`, `rank_math_focus_keyword`. Ask which plugin is installed once per session and cache the answer.
+- For ACF fields, post to `/wp/v2/posts/{id}` with `acf: { field_name: value }` after creation (requires the "ACF to REST API" plugin or ACF Pro 5.11+).
 - Date fields: set `date` in ISO 8601 (site-local timezone). If publishing now, omit to use the server's current time.
 
 ### 7. Verify the live URL (if publishing)

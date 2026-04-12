@@ -13,7 +13,7 @@ Deep-profile up to 10 competitors across content, SEO, and backlinks. Output is 
 ## Setup
 
 Strongly recommended:
-- `AHREFS_MCP_ENDPOINT` — organic keywords, top pages, backlinks, referring domains, content gap.
+- **Ahrefs MCP** — the official remote MCP server at `https://api.ahrefs.com/mcp/mcp`. Connect via Claude Code's MCP settings (OAuth, paid Ahrefs plan required). Use Site Explorer tools for organic keywords, top pages, backlinks, referring domains, organic competitors, and content gap. The archived npm package (`github.com/ahrefs/ahrefs-mcp-server`) is deprecated.
 - `FIRECRAWL_API_KEY` — scrape competitor blogs, landing pages, pricing, about pages.
 
 Optional:
@@ -24,7 +24,7 @@ Optional:
 ## Inputs
 
 1. **Own domain** — the user's own site, used as the baseline for gap analysis.
-2. **Competitor list** — up to 10 domains. If the user doesn't know, ask Ahrefs (`/site-explorer/competing-domains`) for suggestions and let the user confirm.
+2. **Competitor list** — up to 10 domains. If the user doesn't know, call the Ahrefs MCP **Site Explorer → organic competitors** tool for suggestions and let the user confirm.
 3. **Analysis angle** — one or more of:
    - Content strategy (topics, cadence, formats)
    - Organic SEO performance
@@ -43,17 +43,17 @@ Ensure each domain is reachable. Drop any that 404 or block scraping; report whi
 
 ### 2. Metrics block (Ahrefs MCP)
 
-For each competitor, pull:
-- Domain Rating (DR)
-- Organic traffic (monthly)
-- Organic keywords (count)
-- Top 20 organic pages with keyword, position, URL, traffic
-- Top 100 organic keywords (for overlap analysis)
-- Referring domains (count + top 20)
-- New backlinks last 30 days (count)
-- Top paid keywords if running ads
+For each competitor, call Site Explorer tools:
+- **Overview** → Domain Rating (DR), organic traffic, organic keyword count, referring-domain count
+- **Top pages** → top 20 organic pages with keyword, position, URL, traffic
+- **Organic keywords** → top 100 for overlap analysis
+- **Refdomains** → top 20 referring domains
+- **All-backlinks** (filtered last 30 days) → new backlinks count
+- **Paid keywords** (if exposed) → if running ads
 
-Also call the Ahrefs content-gap endpoint with: own domain vs. all competitors. Capture the keywords they all rank for that the user doesn't.
+Also call **Site Explorer → content gap** with own domain vs. all competitors. Capture keywords they all rank for that the user doesn't.
+
+Exact MCP tool names vary by server version — enumerate once at session start and cache the mapping.
 
 ### 3. Content audit (Firecrawl)
 

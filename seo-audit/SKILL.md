@@ -38,10 +38,10 @@ Use `AskUserQuestion` for target type (site/URL) and audit depth.
 
 ### 2. SE Ranking crawl
 
-Create an audit task and poll until complete:
+Create an audit task and poll until complete. SE Ranking offers two audit variants — pick `standard` for HTML-rendered sites and `advanced` for JS/SPA sites that need headless rendering.
 
 ```
-POST https://api.seranking.com/audit/v2/audits
+POST https://api.seranking.com/v1/site-audit/audits/standard
 Authorization: Token ${SE_RANKING_API_KEY}
 Content-Type: application/json
 
@@ -52,10 +52,23 @@ Content-Type: application/json
 }
 ```
 
-Poll `GET /audit/v2/audits/{id}` until `status == "finished"`. Then fetch:
-- `GET /audit/v2/audits/{id}/issues` — all issue types with counts
-- `GET /audit/v2/audits/{id}/pages` — per-page issue breakdown
-- `GET /audit/v2/audits/{id}/overview` — summary score
+For JS-heavy sites:
+```
+POST https://api.seranking.com/v1/site-audit/audits/advanced
+```
+
+Poll the audits list by domain until the audit status reaches a completed state:
+```
+GET https://api.seranking.com/v1/site-audit/audits?search={domain}
+```
+
+Then fetch issues and per-URL breakdown (the issues endpoint is queried by audit and optionally by URL):
+```
+GET https://api.seranking.com/v1/site-audit/audits/issues?audit_id={id}
+GET https://api.seranking.com/v1/site-audit/audits/issues?audit_id={id}&url_id={url_id}
+```
+
+If the expected status string doesn't match, don't hard-fail — treat any terminal non-running state as "done" and fall back to whatever data is available.
 
 Group issues into four severity buckets:
 - **Critical** — blocks indexing or ranking (noindex on money pages, 5xx, broken canonicals, duplicate titles on key pages, missing H1).

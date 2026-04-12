@@ -13,7 +13,7 @@ Build a data-backed content calendar. Scrapes the user's own blog to understand 
 ## Setup
 
 Recommended:
-- `AHREFS_MCP_ENDPOINT` — keyword volume, difficulty, and content gap data.
+- **Ahrefs MCP** — the official remote MCP server at `https://api.ahrefs.com/mcp/mcp`. Connect via Claude Code's MCP settings (OAuth, paid Ahrefs plan required). Used here for keyword volume, difficulty, and content-gap data via Keywords Explorer and Site Explorer.
 - `FIRECRAWL_API_KEY` — crawl own blog and competitor sitemaps.
 
 Optional:
@@ -51,9 +51,9 @@ Flag topics where:
 - Competitors have ≥3 posts and the user has 1 → **under-covered topic**.
 - User has ≥3 posts, competitors have 0–1 → **user-dominated topic** (defend).
 
-### 3. Keyword gap (Ahrefs)
+### 3. Keyword gap (Ahrefs MCP)
 
-Call the content-gap endpoint: own domain vs competitors. Capture keywords all competitors rank for but the user doesn't. Enrich with volume, KD, parent topic.
+Call the **Site Explorer → content gap** tool: own domain vs competitors. Capture keywords all competitors rank for but the user doesn't. Enrich each with volume, KD, and parent topic via **Keywords Explorer → overview**.
 
 Group keywords into topic clusters. Each cluster becomes a candidate article with:
 - Suggested primary keyword (highest-volume with KD in range)
@@ -170,7 +170,7 @@ One block: N articles planned, N refreshes queued, top cluster, path to calendar
 
 ## Fallbacks
 
-- **No Ahrefs:** skip keyword scoring; rank candidates by (relevance × competitor_coverage_count). Clearly mark the calendar as "content-only prioritization" in the header.
+- **No Ahrefs MCP:** skip keyword scoring; rank candidates by (relevance × competitor_coverage_count). Clearly mark the calendar as "content-only prioritization" in the header.
 - **No GSC / GA4:** skip performance signals; rely entirely on gap analysis. The traffic multiplier becomes 1.0 for everything.
 - **Competitor blog scrapes time out:** work with partial competitor coverage; list which competitors were skipped.
 - **No editorial guidelines pillars:** ask the user directly or derive pillars from the cluster analysis of their existing blog.

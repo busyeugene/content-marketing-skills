@@ -74,7 +74,8 @@ For each requested variant, sequence the atoms into a thread with this structure
 ### 4. Platform-specific constraints
 
 **X:**
-- Default max 280 chars per tweet. Note long-tweet mode (up to 4000) in the file header if the user has Premium and asked for it.
+- Default max 280 chars per tweet. Note long-tweet mode (up to 25,000 chars for X Premium subscribers) in the file header if the user has Premium and asked for it.
+- **Posting requires the Basic tier ($100/month) or higher.** The Free tier returns 403 on `POST /2/tweets`. If the user only has Free, draft locally and skip publish.
 - No hashtag spam (0–2 max, only if they read naturally).
 - Avoid emojis unless the brand voice explicitly allows them.
 - No "1/" numbering unless the user asks — it reduces retention.

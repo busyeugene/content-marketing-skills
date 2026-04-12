@@ -1,0 +1,22 @@
+.env
+.env.local
+.claude/
+*.log
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Skill-generated outputs (user content)
+**/examples/_generated/
+**/briefs/
+**/posts/
+**/social/
+**/emails/
+**/landing/
+**/competitors/
+**/calendar/
+**/audits/
+**/review/
+**/threads/
+**/x/

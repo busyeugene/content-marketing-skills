@@ -12,7 +12,7 @@ Skills are opinionated but overridable: the defaults assume a B2B SaaS audience,
 | [content-brief](content-brief/) | Turns a keyword into an outline with SERP analysis, entities, and PAA coverage |
 | [blog-post](blog-post/) | Drafts a full article from a brief + your editorial guidelines + SEO rules |
 | [proofreading-style-check](proofreading-style-check/) | Checks any article against your editorial guidelines and returns a diff + report |
-| [social-post](social-post/) | Drafts LinkedIn and X posts from a source article or topic; optional publish |
+| [social-post](social-post/) | Drafts LinkedIn and X posts from a source article, topic, or reviewed source packet; optional publish |
 | [email-copy](email-copy/) | Drafts campaign and lifecycle emails with subject-line variants |
 | [landing-page-copy](landing-page-copy/) | Drafts a full landing page (hero, sections, proof, CTA) |
 | [competitor-analysis](competitor-analysis/) | Profiles up to 10 competitors on content, SEO, and backlinks |
@@ -78,6 +78,21 @@ Every skill reads two files if they exist at the project root:
 - `.env` — API keys
 
 If neither is present, skills fall back to the generic B2B SaaS voice in [`_shared/b2b-saas-voice-reference.md`](_shared/b2b-saas-voice-reference.md) and the SEO ruleset in [`_shared/seo-best-practices.md`](_shared/seo-best-practices.md).
+
+## Optional X/Twitter source packets
+
+For social posts built from market chatter rather than a finished article, start
+with a reviewed source packet. [TweetClaw](https://github.com/Xquik-dev/tweetclaw)
+can collect public X/Twitter posts, replies, author handles, URLs, visible text,
+timestamps, and media notes before this library turns the packet into LinkedIn or
+X copy.
+
+Keep the packet factual:
+
+- Include source URLs and timestamps.
+- Mark direct quotes separately from paraphrases.
+- Exclude private messages, cookies, tokens, and account state.
+- Let these skills own the draft, voice, CTA, channel fit, and publish choice.
 
 ## Contributing
 

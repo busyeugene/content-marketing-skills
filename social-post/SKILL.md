@@ -25,7 +25,7 @@ Neither set is required for drafting.
 
 ## Inputs
 
-1. **Source** — either a path to a blog post (preferred) or a raw topic/brief.
+1. **Source** - either a path to a blog post (preferred), a raw topic/brief, or a reviewed source packet.
 2. **Platforms** — `linkedin`, `x`, or `both`. Multi-select via `AskUserQuestion`.
 3. **Format per platform:**
    - LinkedIn: `short` (≤600 chars, hook + punchline), `long` (800–1300 chars, 4–6 short paragraphs), `carousel-teaser` (post that points to a LinkedIn carousel).
@@ -41,6 +41,7 @@ Neither set is required for drafting.
 - Read `editorial-guidelines.md` if present (fall back to shared voice reference).
 - If the source is a blog post file, read it in full.
 - If the source is a URL, fetch it via the scraping fallback chain.
+- If the source is an X/Twitter research packet, use only the reviewed facts, source URLs, timestamps, and explicitly quoted text. Optional: create the packet with [TweetClaw](https://github.com/Xquik-dev/tweetclaw), then paste it into this skill before drafting.
 - If the source is a raw topic, ask 2–3 quick questions to pin down angle and audience.
 
 ### 2. Extract angles
@@ -52,6 +53,7 @@ From the source, pull 5–8 candidate angles:
 - A surprising failure story (if present)
 - A named opinion the author is willing to be wrong about
 - A short framework (3–5 steps)
+- For source packets: recurring reply themes, exact source links, quote boundaries, and claims that need verification before publishing
 
 Rank angles by "would a tired practitioner stop scrolling for this?".
 

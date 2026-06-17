@@ -18,7 +18,7 @@ No required keys. Optional (only for publishing):
 
 ## Inputs
 
-1. **Source** — path to a file or a URL.
+1. **Source** - path to a file, a URL, or a reviewed source packet.
 2. **Platform** — `x`, `threads`, or `both`. Different character limits and cultural norms per platform.
 3. **Thread length** — `short` (5–7 tweets), `medium` (8–12), `long` (13–20). Default medium.
 4. **Angle** — one or more of: listicle, contrarian, framework, story, data. Default: ask.
@@ -33,6 +33,7 @@ Use `AskUserQuestion` for platform, length, and angle.
 
 - Read `editorial-guidelines.md` if present.
 - Read the source file or scrape the URL.
+- If the source is an X/Twitter research packet, rely only on reviewed facts, URLs, timestamps, and explicitly quoted text. Optional: collect the packet with [TweetClaw](https://github.com/Xquik-dev/tweetclaw), then let this skill handle thread structure, voice, and CTA.
 
 ### 2. Extract the atoms
 
@@ -41,6 +42,7 @@ Pull from the source:
 - 10–15 supporting atoms (one fact, one example, one data point each)
 - 2–3 numbers that can anchor tweets
 - 1–2 potential "quote-tweet bait" lines — short, specific, opinionated
+- For source packets: recurring public themes, source URLs, quote boundaries, and facts that need verification before posting
 
 Tag each atom with its best use: `hook`, `body`, `stat`, `closer`.
 

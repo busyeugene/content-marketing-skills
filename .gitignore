@@ -20,3 +20,7 @@ Thumbs.db
 **/review/
 **/threads/
 **/x/
+
+# Pipeline working files
+.content-runs/
+publish-log.md

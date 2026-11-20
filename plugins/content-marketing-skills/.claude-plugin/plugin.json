@@ -1,0 +1,11 @@
+{
+  "name": "content-marketing-skills",
+  "version": "2.0.0",
+  "description": "Multi-agent content marketing: research, briefs, drafting, fact-checking, editing, SEO audits, competitor analysis, repurposing, and Webflow/WordPress publishing.",
+  "author": {
+    "name": "busyeugene",
+    "url": "https://github.com/busyeugene"
+  },
+  "license": "MIT",
+  "keywords": ["content-marketing", "seo", "b2b-saas", "copywriting", "multi-agent", "webflow", "wordpress"]
+}

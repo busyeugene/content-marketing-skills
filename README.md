@@ -1,6 +1,6 @@
 # Content Marketing Skills for Claude Code
 
-A multi-agent content team for [Claude Code](https://claude.com/claude-code), built for B2B SaaS and GTM marketers: 15 skills, 8 specialist agents, and 5 pipelines that take a keyword to a researched, fact-checked, edited, and published article, or turn one post into a week of channel content.
+A multi-agent content team for [Claude Code](https://claude.com/claude-code), built for B2B SaaS and GTM marketers: 16 skills, 8 specialist agents, and 5 pipelines that take a keyword to a researched, fact-checked, edited, and published article, turn one post into a week of channel content, or take a prospect's domain to an audit, a strategy and a pitch page.
 
 The rules inside come from production work across dozens of B2B content programs. Each skill has a **Lessons from production** section listing the failures it guards against: invented statistics, cannibalised keywords, CMS writes that return 200 and store nothing, audit false positives, and the writing patterns that make copy read as AI-generated.
 
@@ -47,6 +47,7 @@ Agents hand off through files, not chat. Reviewers never see each other's findin
 | [competitor-analysis](plugins/content-marketing-skills/skills/competitor-analysis/) | Up to 10 competitors on content, SEO, backlinks, positioning |
 | [content-calendar](plugins/content-marketing-skills/skills/content-calendar/) | Scored calendar from gap analysis, with refreshes and new pages planned separately |
 | [seo-audit](plugins/content-marketing-skills/skills/seo-audit/) | Technical + on-page audit with SE Ranking, PageSpeed, Search Console |
+| [pitch-audit-strategy](plugins/content-marketing-skills/skills/pitch-audit-strategy/) | Prospect or new client → GA4 + Search Console analysis, tech check, AI-visibility baseline, SERP-checked content plan, 12-month projection, client-ready roadmap + 10-row table, optional pitch page |
 | [repurpose-linkedin-carousel](plugins/content-marketing-skills/skills/repurpose-linkedin-carousel/) | Article → slide copy → 1080px HTML carousel → PDF |
 | [repurpose-threads-x](plugins/content-marketing-skills/skills/repurpose-threads-x/) | Article → X or Threads thread |
 | [publish-webflow](plugins/content-marketing-skills/skills/publish-webflow/) | Markdown draft → Webflow CMS (API v2) |

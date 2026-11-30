@@ -11,7 +11,7 @@
     {
       "name": "content-marketing-skills",
       "source": "./plugins/content-marketing-skills",
-      "description": "15 content marketing skills, 8 specialist agents, and 5 multi-agent pipelines (article, campaign, content plan, content audit, repurpose) for B2B SaaS and GTM teams.",
+      "description": "16 content marketing skills (including a prospect audit, strategy and pitch page), 8 specialist agents, and 5 multi-agent pipelines (article, campaign, content plan, content audit, repurpose) for B2B SaaS and GTM teams.",
       "license": "MIT",
       "category": "marketing"
     }

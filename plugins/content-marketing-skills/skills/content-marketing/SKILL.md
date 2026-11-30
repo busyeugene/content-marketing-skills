@@ -19,6 +19,7 @@ Trigger this skill when the user says things like:
 - "Plan next quarter's content"
 - "Turn this blog post into everything" (repurpose flow)
 - "Audit our content and tell me what to fix"
+- "Audit this prospect and build a strategy I can pitch" (Flow G)
 
 Don't fire this skill when the user names a specific task ("draft editorial guidelines", "run an SEO audit") — let the specific skill handle it directly.
 
@@ -87,6 +88,13 @@ The router recognizes these flows. For each, it confirms the plan with the user 
 1. Run `seo-audit` against the domain.
 2. For each declining or critical page flagged in the audit, optionally run `proofreading-style-check` against its local copy if the user has one, or suggest adding it to the refresh queue.
 3. Run `content-calendar` in "refresh-only" mode to schedule the fixes.
+
+### Flow G: "Audit this prospect and build a strategy I can pitch"
+
+**Skills:** `pitch-audit-strategy` (it calls on `seo-audit` for a deeper crawl when needed)
+
+1. Run `pitch-audit-strategy` with the prospect's domain and any exports or brief the user has.
+2. It asks for the Search Console and GA4 exports first, then produces the roadmap, the 10-row table, the content plan and, if asked, the pitch page.
 
 ### Flow F — "Turn this blog post into everything"
 
